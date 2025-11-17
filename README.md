@@ -13,7 +13,6 @@ A lightweight, multi-threaded client-server chat application built using C, TCP 
 * **Multi-threaded:** Handles multiple clients simultaneously using `pthread`.
 * **Private Messaging:** Send private messages using `/whisper <name> <message>`.
 * **Online Status:** Check who is currently connected using `/online`.
-* **Background Server:** The server "daemonizes" (runs in the background) automatically upon startup.
 * **Native Notifications:** The client includes AppleScript integration to show native macOS notifications for incoming messages.
 * **Logging:** Server activity is logged to `chat.log`.
 
@@ -59,3 +58,38 @@ Before compiling, ensure the **IP Address** is set correctly in `chat-client.c`.
 Run the server executable. It will start and immediately go into the background (Daemon mode).
 ```bash
 ./chatd
+```
+
+### 2. View Server Logs & Activity
+Since the server runs in the background, you will not see output in the terminal. Use this command to watch the logs in real-time:
+```bash
+tail -f chat.log
+```
+*(Press `Ctrl + C` to stop watching the logs)*
+
+### 3. Start a Client
+Run the client executable followed by your desired username.
+```bash
+./chat-client <username>
+```
+### 4. Chat Commands
+Once inside the chat, you can use:
+* **`/online`**: Lists all currently connected users.
+* **`/whisper <username> <message>`**: Sends a private message to a specific user.
+    * *Example:* `/whisper Nitin Hello there!`
+
+### 5. Stopping the Server
+Since the server runs in the background, you must kill the process to stop it:
+```bash
+killall chatd
+```
+
+## ⚠️ Troubleshooting
+
+* **Connection Timed Out:**
+    * Check if the IP address in `chat-client.c` is correct.
+    * Ensure **Port 9002** is allowed through your Firewall (especially on Google Cloud or AWS).
+* **"Bind" Error:**
+    * The port might already be in use. Run `killall chatd` to ensure no previous instances are running.
+* **macOS Notifications:**
+    * The `osascript` command is specific to macOS. If running the client on Linux, you may see a warning about this command, but the chat will still function.
